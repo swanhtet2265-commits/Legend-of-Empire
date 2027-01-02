@@ -1,4 +1,4 @@
-const CACHE = 'loe-5v5-v30';
+const CACHE = 'loe-5v5-v37';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])));
