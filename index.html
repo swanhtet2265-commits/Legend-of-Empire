@@ -676,6 +676,137 @@
     position: fixed; inset: 0; z-index: 1; pointer-events: none;
   }
 
+
+  /* v15 — MLBB Quick Chat Ping Bar & Level/Stealth Polish */
+  #pingBar {
+    position: fixed; top: 76px; left: 8px; z-index: 22;
+    display: flex; gap: 4px; pointer-events: auto;
+  }
+  .ping-btn {
+    width: 28px; height: 24px; border-radius: 8px; border: 1px solid rgba(245,200,91,0.45);
+    background: rgba(6,22,18,0.82); color: #fff; font-size: 12px; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    padding: 0; transition: transform 0.12s;
+  }
+  .ping-btn:active { transform: scale(0.86); background: rgba(56,232,176,0.35); }
+  @keyframes readyPulse {
+    0% { box-shadow: 0 0 0 0 rgba(245,200,91,0.9); transform: scale(1.08); }
+    100% { box-shadow: 0 0 0 12px rgba(245,200,91,0); transform: scale(1); }
+  }
+  .act-btn.just-ready { animation: readyPulse 0.45s ease-out; }
+  .lv-chip {
+    background: rgba(245,200,91,0.22); border: 1px solid rgba(245,200,91,0.65);
+    color: #ffe79e; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+  }
+  #turretWarn {
+    position: fixed; inset: 0; pointer-events: none; z-index: 12;
+    box-shadow: inset 0 0 90px rgba(255,45,75,0.62); opacity: 0; transition: opacity 0.18s;
+  }
+  #turretWarn.active { opacity: 1; }
+
+
+  /* v16 — MLBB Equipment Shop, Quick-Buy Chip, Build Slots & Scoreboard */
+  #quickBuyBtn {
+    position: fixed; top: 52px; right: 10px; z-index: 26;
+    display: flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, rgba(16,46,36,0.96), rgba(38,28,8,0.96));
+    border: 2px solid #f5c85b; border-radius: 14px;
+    padding: 5px 10px 5px 6px; color: #fff6d6; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(245,200,91,0.45);
+    animation: qbPulse 1.6s infinite;
+  }
+  @keyframes qbPulse {
+    0%, 100% { box-shadow: 0 4px 16px rgba(245,200,91,0.4); }
+    50% { box-shadow: 0 4px 24px rgba(245,200,91,0.88); }
+  }
+  #quickBuyBtn .qb-ico {
+    width: 30px; height: 30px; border-radius: 9px; background: rgba(245,200,91,0.2);
+    border: 1px solid #f5c85b; display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+  #quickBuyBtn .qb-txt { text-align: left; line-height: 1.15; }
+  #quickBuyBtn .qb-name { font-size: 11px; font-weight: 900; color: #ffe79e; }
+  #quickBuyBtn .qb-cost { font-size: 10px; font-weight: 800; color: #38e8b0; }
+  #quickBuyBtn.hidden { display: none !important; }
+
+  #miniBuildBar {
+    position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 4px; pointer-events: auto;
+  }
+  .mb-slot {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: rgba(6,22,18,0.82); border: 1px solid rgba(245,200,91,0.4);
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+    cursor: pointer;
+  }
+  .mb-slot.filled { border-color: #38e8b0; background: rgba(20,66,52,0.92); }
+
+  .shop-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px;
+  }
+  .shop-tab {
+    flex: 1; min-width: 60px; padding: 6px 8px; border-radius: 9px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(245,200,91,0.28);
+    color: #d6ece5; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .shop-tab.active {
+    background: linear-gradient(135deg, #38e8b0, #16946e); color: #051612; border-color: #fff;
+  }
+  .shop-slots-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px;
+    padding: 7px; border-radius: 12px; background: rgba(4,16,13,0.75); border: 1px solid rgba(245,200,91,0.3);
+  }
+  .shop-slot {
+    min-height: 44px; border-radius: 9px; border: 1px dashed rgba(245,200,91,0.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; color: #9ec4b8; cursor: pointer; padding: 2px; text-align: center;
+  }
+  .shop-slot.filled {
+    border-style: solid; border-color: #38e8b0; background: rgba(26,78,62,0.65); color: #ffe79e;
+  }
+  .shop-slot .sl-ico { font-size: 16px; line-height: 1.1; }
+  .shop-slot .sl-sell { font-size: 8px; color: #ff8599; font-weight: 800; }
+
+  #shopModal .shop-card { max-width: 680px; max-height: 88vh; overflow-y: auto; }
+  #shopModal .shop-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+  .item-tile .it-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .item-tile .it-ico {
+    width: 28px; height: 28px; border-radius: 8px; background: rgba(245,200,91,0.16);
+    border: 1px solid rgba(245,200,91,0.45); display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .item-tile .it-passive { font-size: 9.5px; color: #67f5c6; margin-top: 2px; }
+  .item-tile.cant-afford .cost { color: #ff8599; }
+
+  /* Scoreboard Modal */
+  #scoreModal {
+    position: fixed; inset: 0; z-index: 65; display: flex; align-items: center; justify-content: center;
+    background: rgba(2,10,8,0.78); backdrop-filter: blur(6px);
+  }
+  #scoreModal.hidden { display: none !important; }
+  .sb-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .sb-table th, .sb-table td { padding: 6px 5px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sb-row-blue td:first-child { color: #38e8b0; font-weight: 900; }
+  .sb-row-red td:first-child { color: #ff6b81; font-weight: 900; }
+  .sb-row-me { background: rgba(245,200,91,0.14); }
+
+
+  /* v17 — Diamond Top-Up Redeem & 3D Skin Shop */
+  #redeemModal, #skinModal {
+    position: fixed; inset: 0; z-index: 75; display: flex; align-items: center; justify-content: center;
+    background: rgba(2,10,8,0.82); backdrop-filter: blur(7px);
+  }
+  #redeemModal.hidden, #skinModal.hidden { display: none !important; }
+  .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin-top: 8px; }
+  .skin-card {
+    padding: 10px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(8,26,22,0.9); text-align: center; cursor: pointer;
+  }
+  .skin-card.equipped { border: 2px solid #38e8b0; background: rgba(20,66,52,0.92); }
+  .skin-swatch {
+    width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 6px;
+    border: 2px solid #f5c85b; box-shadow: 0 0 12px rgba(245,200,91,0.35);
+  }
+  .redeem-msg { font-size: 12px; font-weight: 800; margin-top: 8px; min-height: 18px; text-align: center; }
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -771,7 +902,7 @@
     </div>
     <div class="currency-row">
       <div class="curr-pill" title="Jade Leaf (Battle Points)">🍃 <span id="currLeaf">1,500</span></div>
-      <div class="curr-pill" title="Jade Diamond">💎 <span id="currDiamond">120</span></div>
+      <div class="curr-pill" style="cursor:pointer;" title="Jade Diamond — Tap to Redeem" onclick="openRedeemModal()">💎 <span id="currDiamond">120</span> <b style="color:#f5c85b;margin-left:3px;">+</b></div>
       <button class="curr-icon" onclick="openLobbyMsg('Season 1: Shattering of the Jade Seal')">📜</button>
       <button class="curr-icon" onclick="openLobbyMsg('Graphics: High • 60 FPS • Audio: ON')">⚙️</button>
     </div>
@@ -780,6 +911,8 @@
   <div class="jade-scroll-menu">
     <div class="dynasty-title">Jade Dynasty</div>
     <button class="scroll-item" onclick="openHeroes()"><span>🗡️</span><span>Heroes (10/25)</span></button>
+    <button class="scroll-item" onclick="openSkinModal()"><span>🎨</span><span>3D Skins (5)</span></button>
+    <button class="scroll-item" onclick="openRedeemModal()"><span>💎</span><span>Top-Up / Redeem</span></button>
     <button class="scroll-item" onclick="openLobbyMsg('Longwei Story: 3 Episodes Live!')"><span>📖</span><span>Lore &amp; Story</span></button>
     <button class="scroll-item" onclick="openHeroes()"><span>🏮</span><span>Imperial Shop</span></button>
     <button class="scroll-item" onclick="startTutorialMatch()"><span>🎓</span><span>Tutorial</span></button>
@@ -870,14 +1003,25 @@
 <!-- In-Game HUD -->
 <div id="hud" class="hidden">
   <canvas id="minimap" width="104" height="64"></canvas>
+  <div id="pingBar">
+    <button class="ping-btn" title="Attack" onclick="sendQuickPing('ATTACK!', '#ff614d')">⚔️</button>
+    <button class="ping-btn" title="Retreat" onclick="sendQuickPing('RETREAT!', '#3fd8ff')">🛡️</button>
+    <button class="ping-btn" title="Gather" onclick="sendQuickPing('GATHER!', '#38e8b0')">🤝</button>
+    <button class="ping-btn" title="Lord" onclick="sendQuickPing('ATTACK LORD!', '#f5c85b')">🐉</button>
+  </div>
+  <div id="turretWarn"></div>
+  <div id="miniBuildBar"></div>
+  <button id="quickBuyBtn" class="hidden" onclick="buyQuickRecommended()"><span class="qb-ico" id="qbIco">⚔️</span><span class="qb-txt"><div class="qb-name" id="qbName">Jade Blade</div><div class="qb-cost" id="qbCost">💰 450g • TAP BUY</div></span></button>
   <div class="top-bar">
     <span class="score-blue" id="hudBlue">0</span>
     <span class="hud-clock" id="hudClock">00:00</span>
     <span class="score-red" id="hudRed">0</span>
     <span style="opacity:.4">|</span>
+    <span class="lv-chip" id="hudLv">Lv 1</span>
     <span id="hudKda">0/0</span>
     <span class="gold-chip" id="hudGold">💰 300</span>
     <button class="shop-open-btn" id="toggle3DArenaBtn" style="background:rgba(56,232,176,0.22);border:1px solid var(--jade);color:#e9fff8;" onclick="toggleArena3DMode()">3D ON</button>
+    <button class="shop-open-btn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;" onclick="openScoreboard()">📊</button>
     <button class="shop-open-btn" id="openShopBtn">🛒 Shop</button>
   </div>
   <div id="tutorialBar" class="hidden">
@@ -904,10 +1048,62 @@
 <div id="shopModal" class="hidden">
   <div class="shop-card">
     <div class="shop-head">
-      <b style="color:var(--gold);font-size:16px;">🛒 Imperial Shop (<span id="shopGold">0</span>g)</b>
+      <b style="color:var(--gold);font-size:15px;">🛒 Imperial Armory • 💰 <span id="shopGold">0</span>g (<span id="shopSlotCount">0</span>/6)</b>
       <button class="close-btn" id="closeShopBtn">Close</button>
     </div>
+    <div class="shop-slots-row" id="shopSlots"></div>
+    <div class="shop-tabs" id="shopTabs">
+      <button class="shop-tab active" data-cat="all" onclick="setShopTab('all')">ALL (14)</button>
+      <button class="shop-tab" data-cat="attack" onclick="setShopTab('attack')">⚔️ Attack</button>
+      <button class="shop-tab" data-cat="magic" onclick="setShopTab('magic')">🔮 Magic</button>
+      <button class="shop-tab" data-cat="defense" onclick="setShopTab('defense')">🛡️ Defense</button>
+      <button class="shop-tab" data-cat="boots" onclick="setShopTab('boots')">👢 Boots</button>
+    </div>
     <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- Live 5v5 Scoreboard Modal (MLBB TAB) -->
+<div id="scoreModal" class="hidden">
+  <div class="shop-card" style="max-width:600px;">
+    <div class="shop-head">
+      <b style="color:var(--gold);font-size:15px;">📊 5v5 Live Scoreboard</b>
+      <button class="close-btn" onclick="document.getElementById('scoreModal').classList.add('hidden')">Close</button>
+    </div>
+    <div id="scoreBody"></div>
+  </div>
+</div>
+
+
+<!-- v17 Diamond Top-Up / Redeem Code Modal -->
+<div id="redeemModal" class="hidden">
+  <div class="shop-card" style="max-width:390px;">
+    <div class="shop-head">
+      <b style="color:var(--gold);font-size:15px;">💎 Top-Up / Redeem Code</b>
+      <button class="close-btn" onclick="document.getElementById('redeemModal').classList.add('hidden')">Close</button>
+    </div>
+    <div style="font-size:12px;color:#cde6de;background:rgba(56,232,176,0.1);border:1px solid rgba(56,232,176,0.3);padding:8px 10px;border-radius:10px;margin-bottom:10px;">
+      သင့် Player ID: <b id="redeemMyId" style="color:#f5c85b;">LOE-000000</b>
+      <button class="close-btn" style="float:right;padding:2px 8px;font-size:10px;" onclick="copyPlayerId()">Copy ID</button>
+    </div>
+    <input id="redeemCodeInput" class="login-input" type="text" placeholder="LOE-D300-LOE...-XXXXXX" style="text-transform:uppercase;font-family:monospace;" />
+    <button class="start-btn" style="width:100%;margin-top:8px;" onclick="redeemTopUpCode()">🚀 စိန် / Leaf လက်ခံမယ်</button>
+    <div id="redeemMsg" class="redeem-msg"></div>
+    <div style="font-size:10.5px;color:#9ec4b8;margin-top:8px;line-height:1.45;">
+      RNDEX Top-Up Admin App က ထုတ်ပေးတဲ့ <b>ID-Bound Code</b> ကို ဒီမှာထည့်လိုက်ရင် ကိုယ့် ID ကို 💎 Jade Diamonds / 🍃 Jade Leaves တန်းဝင်သွားပါမယ်။
+    </div>
+  </div>
+</div>
+
+<!-- v17 3D Hero Skin Shop Modal -->
+<div id="skinModal" class="hidden">
+  <div class="shop-card" style="max-width:460px;">
+    <div class="shop-head">
+      <b style="color:var(--gold);font-size:15px;">🎨 3D Hero Skins • 💎 <span id="skinDiamonds">0</span></b>
+      <button class="close-btn" onclick="document.getElementById('skinModal').classList.add('hidden')">Close</button>
+    </div>
+    <div style="font-size:11px;color:#cde6de;margin-bottom:6px;">ဝယ်ပြီး Equip လုပ်ထားတဲ့ Skin က ပွဲထဲက <b>3D Hero</b> အရောင်/အလင်းတွေကို တိုက်ရိုက်ပြောင်းပေးပါတယ်!</div>
+    <div class="skin-grid" id="skinGrid"></div>
   </div>
 </div>
 
@@ -1034,12 +1230,27 @@ const SPELLS = [
 ];
 
 const ITEMS = [
-  { id: "blade", name: "Jade Dragon Blade", cost: 450, atk: 32, hp: 0, spd: 0, desc: "+32 ATK" },
-  { id: "boots", name: "Swift Lotus Boots", cost: 300, atk: 0, hp: 100, spd: 34, desc: "+34 SPD, +100 HP" },
-  { id: "scroll", name: "Thunder Scroll", cost: 500, atk: 38, hp: 80, spd: 0, desc: "+38 ATK, +80 HP" },
-  { id: "bow", name: "Glacier Longbow", cost: 620, atk: 48, hp: 0, spd: 12, desc: "+48 ATK, +12 SPD" },
-  { id: "aegis", name: "Emperor Aegis", cost: 550, atk: 0, hp: 420, spd: 0, desc: "+420 Max HP" },
-  { id: "seal", name: "Dragon Seal", cost: 780, atk: 24, hp: 300, spd: 0, revive: true, desc: "+300 HP, Revive once" },
+  // BOOTS (Movement)
+  { id: "boots",    ico: "👢", cat: "boots",   name: "Swift Lotus Boots",   cost: 300, atk: 0,  hp: 100, spd: 38, desc: "+38 SPD, +100 HP",         passive: "Swift Step" },
+  { id: "wboots",   ico: "🥾", cat: "boots",   name: "Warrior Greaves",     cost: 420, atk: 0,  hp: 260, spd: 32, desc: "+32 SPD, +260 HP",         passive: "Tough Armor" },
+  { id: "mboots",   ico: "✨", cat: "boots",   name: "Arcane Jade Boots",   cost: 460, atk: 20, hp: 90,  spd: 34, desc: "+34 SPD, +20 ATK",         passive: "Quick Cast" },
+
+  // ATTACK (Physical / Crit / Lifesteal)
+  { id: "blade",    ico: "🗡️", cat: "attack",  name: "Jade Dragon Blade",   cost: 450, atk: 34, hp: 0,   spd: 0,  desc: "+34 ATK",                  passive: "Sharp Edge" },
+  { id: "fang",     ico: "🩸", cat: "attack",  name: "Bloodlust Fang",      cost: 580, atk: 30, hp: 100, spd: 0,  desc: "+30 ATK, +100 HP",         passive: "18% Lifesteal", ls: 0.18 },
+  { id: "bow",      ico: "🏹", cat: "attack",  name: "Glacier Longbow",     cost: 620, atk: 46, hp: 0,   spd: 14, desc: "+46 ATK, +14 SPD",         passive: "Swift Volley" },
+  { id: "halberd",  ico: "🪓", cat: "attack",  name: "Storm Halberd",       cost: 680, atk: 42, hp: 140, spd: 0,  desc: "+42 ATK, +140 HP",         passive: "22% Crit (1.75x)", crit: 0.22 },
+  { id: "despair",  ico: "🔥", cat: "attack",  name: "Blade of Despair",    cost: 920, atk: 68, hp: 0,   spd: 10, desc: "+68 ATK, +10 SPD",         passive: "+35% dmg <50% HP", execute: true },
+
+  // MAGIC (Burst / Slow / Skill Power)
+  { id: "scroll",   ico: "📜", cat: "magic",   name: "Thunder Scroll",      cost: 500, atk: 38, hp: 80,  spd: 0,  desc: "+38 ATK, +80 HP",          passive: "Lightning Spark" },
+  { id: "frost",    ico: "❄️", cat: "magic",   name: "Frost Lotus Staff",   cost: 640, atk: 36, hp: 160, spd: 0,  desc: "+36 ATK, +160 HP",         passive: "Chilling Slow", slow: true },
+  { id: "crown",    ico: "👑", cat: "magic",   name: "Celestial Crown",     cost: 860, atk: 60, hp: 180, spd: 0,  desc: "+60 ATK, +180 HP",         passive: "20% Crit Burst", crit: 0.20 },
+
+  // DEFENSE (HP / Shield / Immortality)
+  { id: "aegis",    ico: "🛡️", cat: "defense", name: "Emperor Aegis",       cost: 550, atk: 0,  hp: 440, spd: 0,  desc: "+440 Max HP",              passive: "Iron Guard" },
+  { id: "athena",   ico: "💠", cat: "defense", name: "Athena Jade Shield",  cost: 700, atk: 10, hp: 560, spd: 0,  desc: "+560 HP, +10 ATK",         passive: "Jade Barrier" },
+  { id: "seal",     ico: "🐉", cat: "defense", name: "Dragon Seal (Revive)",cost: 780, atk: 24, hp: 320, spd: 0,  desc: "+320 HP, +24 ATK",         passive: "Revive Once", revive: true },
 ];
 
 const portraitImgs = {};
@@ -1234,7 +1445,9 @@ function makeHeroEntity(cfg, team, x, y, isPlayer=false) {
     atkCd: 0, cds: [0, 0, 0], spellCd: 0, regenCd: 0, regenTimer: 0, sprintTimer: 0,
     alive: true, respawn: 0, kills: 0, deaths: 0,
     gold: 300, items: [], hasRevive: false,
-    blueBuff: 0, redBuff: 0, aiTimer: 0
+    blueBuff: 0, redBuff: 0, aiTimer: 0,
+    lv: 1, xp: 0, xpMax: 120, killStreak: 0, multiKill: 0, multiTimer: 0,
+    inBush: false, recallTimer: 0, recallStartX: 0, recallStartY: 0, _prevCds: [0, 0, 0]
   };
 }
 
@@ -1251,6 +1464,7 @@ function startGame() {
   document.getElementById("selectScreen").classList.add("hidden");
   document.getElementById("endModal").classList.add("hidden");
   document.getElementById("hud").classList.remove("hidden");
+  mlbbFirstBlood = false;
   if (typeof syncArena3DVisibility === "function") syncArena3DVisibility(true);
 
   const others = HEROES.filter(h => h.id !== selectedHero.id);
@@ -1328,31 +1542,177 @@ document.getElementById("replayBtn").onclick = () => {
 };
 
 // Shop UI
+let shopCat = "all";
+
+function setShopTab(cat) {
+  shopCat = cat;
+  document.querySelectorAll("#shopTabs .shop-tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+  renderShop();
+}
+
+function getHeroItemStats(h) {
+  let ls = 0, crit = 0, execute = false, slow = false;
+  for (const id of (h.items || [])) {
+    const it = ITEMS.find(x => x.id === id);
+    if (!it) continue;
+    if (it.ls) ls += it.ls;
+    if (it.crit) crit += it.crit;
+    if (it.execute) execute = true;
+    if (it.slow) slow = true;
+  }
+  return { ls: Math.min(0.45, ls), crit: Math.min(0.65, crit), execute, slow };
+}
+
+function buyItemObj(it) {
+  const p = state.player;
+  if (!it || p.items.includes(it.id)) return false;
+  if (p.items.length >= 6) {
+    addPop(p.x, p.y - 40, "SLOTS FULL (6/6) — SELL 1", "#ff8599");
+    return false;
+  }
+  if (p.gold < it.cost) return false;
+  p.gold -= it.cost;
+  p.items.push(it.id);
+  p.atk += it.atk;
+  p.maxHp += it.hp;
+  p.hp += it.hp;
+  p.spd += it.spd;
+  if (it.revive) p.hasRevive = true;
+  if (typeof sfx !== "undefined" && sfx.gold) sfx.gold();
+  addRing(p.x, p.y, 82, "#f5c85b");
+  addPop(p.x, p.y - 38, it.ico + " " + it.name, "#ffe79e");
+  updateMiniBuildAndQuickBuy();
+  return true;
+}
+
+function sellItemById(itemId) {
+  const p = state.player;
+  const idx = p.items.indexOf(itemId);
+  if (idx === -1) return;
+  const it = ITEMS.find(x => x.id === itemId);
+  p.items.splice(idx, 1);
+  if (it) {
+    const refund = Math.round(it.cost * 0.70);
+    p.gold += refund;
+    p.atk = Math.max(10, p.atk - it.atk);
+    p.maxHp = Math.max(300, p.maxHp - it.hp);
+    p.hp = Math.min(p.hp, p.maxHp);
+    p.spd = Math.max(150, p.spd - it.spd);
+    if (it.revive) p.hasRevive = p.items.some(id => (ITEMS.find(x => x.id === id) || {}).revive);
+    addPop(p.x, p.y - 36, "SOLD +" + refund + "g", "#38e8b0");
+    if (typeof sfx !== "undefined" && sfx.gold) sfx.gold();
+  }
+  updateMiniBuildAndQuickBuy();
+  renderShop();
+}
+
+function getNextRecommendedItem() {
+  const p = state && state.player;
+  if (!p || p.items.length >= 6) return null;
+  const order = ["boots", "blade", "fang", "halberd", "athena", "despair", "seal", "bow", "frost", "crown", "aegis", "scroll", "wboots", "mboots"];
+  for (const id of order) {
+    if (!p.items.includes(id)) {
+      const it = ITEMS.find(x => x.id === id);
+      if (it && p.gold >= it.cost) return it;
+    }
+  }
+  return null;
+}
+
+function buyQuickRecommended() {
+  const it = getNextRecommendedItem();
+  if (it) buyItemObj(it);
+}
+
+function updateMiniBuildAndQuickBuy() {
+  const p = state && state.player;
+  if (!p) return;
+  const mb = document.getElementById("miniBuildBar");
+  if (mb) {
+    let h = "";
+    for (let i = 0; i < 6; i++) {
+      const id = p.items[i];
+      const it = id ? ITEMS.find(x => x.id === id) : null;
+      h += `<div class="mb-slot ${it ? "filled" : ""}" title="${it ? it.name : "Empty Slot"}" onclick="document.getElementById('openShopBtn').click()">${it ? it.ico : ""}</div>`;
+    }
+    mb.innerHTML = h;
+  }
+  const qb = document.getElementById("quickBuyBtn");
+  if (qb) {
+    const rec = getNextRecommendedItem();
+    if (rec && !state.over) {
+      document.getElementById("qbIco").textContent = rec.ico;
+      document.getElementById("qbName").textContent = rec.name;
+      document.getElementById("qbCost").textContent = `💰 ${rec.cost}g • TAP BUY`;
+      qb.classList.remove("hidden");
+    } else {
+      qb.classList.add("hidden");
+    }
+  }
+}
+
 function renderShop() {
   const p = state.player;
   document.getElementById("shopGold").textContent = Math.floor(p.gold);
+  const scEl = document.getElementById("shopSlotCount");
+  if (scEl) scEl.textContent = p.items.length;
+
+  // Render 6 Equipped Build Slots (Tap to Sell for 70% Gold)
+  const slotsEl = document.getElementById("shopSlots");
+  if (slotsEl) {
+    slotsEl.innerHTML = "";
+    for (let i = 0; i < 6; i++) {
+      const id = p.items[i];
+      const it = id ? ITEMS.find(x => x.id === id) : null;
+      const sd = document.createElement("div");
+      sd.className = "shop-slot" + (it ? " filled" : "");
+      if (it) {
+        const ref = Math.round(it.cost * 0.70);
+        sd.innerHTML = `<div class="sl-ico">${it.ico}</div><div class="sl-sell">SELL ${ref}g</div>`;
+        sd.onclick = () => sellItemById(it.id);
+      } else {
+        sd.innerHTML = `<div style="opacity:.45;">+${i + 1}</div>`;
+      }
+      slotsEl.appendChild(sd);
+    }
+  }
+
   const g = document.getElementById("shopGrid");
   g.innerHTML = "";
-  ITEMS.forEach(it => {
+  ITEMS.filter(it => shopCat === "all" || it.cat === shopCat).forEach(it => {
     const owned = p.items.includes(it.id);
+    const canBuy = !owned && p.gold >= it.cost && p.items.length < 6;
     const d = document.createElement("div");
-    d.className = "item-tile" + (owned ? " owned" : "");
-    d.innerHTML = `<b>${it.name}</b><div>${it.desc}</div><div class="cost">${owned ? "OWNED ✓" : "💰 " + it.cost + "g"}</div>`;
+    d.className = "item-tile" + (owned ? " owned" : "") + (!owned && !canBuy ? " cant-afford" : "");
+    d.innerHTML =
+      `<div class="it-top"><div class="it-ico">${it.ico}</div><b>${it.name}</b></div>` +
+      `<div>${it.desc}</div>` +
+      `<div class="it-passive">★ ${it.passive}</div>` +
+      `<div class="cost">${owned ? "OWNED ✓" : (p.items.length >= 6 ? "SLOTS FULL" : "💰 " + it.cost + "g")}</div>`;
     d.onclick = () => {
-      if (owned || p.gold < it.cost) return;
-      p.gold -= it.cost;
-      sfx.gold(); p.items.push(it.id);
-      p.atk += it.atk;
-      p.maxHp += it.hp;
-      p.hp += it.hp;
-      p.spd += it.spd;
-      if (it.revive) p.hasRevive = true;
-      addPop(p.x, p.y - 34, `+${it.name}`, "#f5c85b");
-      renderShop();
+      if (buyItemObj(it)) renderShop();
     };
     g.appendChild(d);
   });
 }
+
+function openScoreboard() {
+  if (!state) return;
+  const body = document.getElementById("scoreBody");
+  let rows = "";
+  const sorted = [...state.heroes].sort((a, b) => (a.team === b.team ? b.kills - a.kills : (a.team === "blue" ? -1 : 1)));
+  for (const h of sorted) {
+    const icons = (h.items || []).map(id => (ITEMS.find(x => x.id === id) || {}).ico || "").join("");
+    rows += `<tr class="${h.team === "blue" ? "sb-row-blue" : "sb-row-red"} ${h.isPlayer ? "sb-row-me" : ""}">` +
+      `<td>Lv${h.lv || 1} ${h.name}${h.isPlayer ? " ★" : ""}</td>` +
+      `<td>${h.kills}/${h.deaths}</td>` +
+      `<td>💰${Math.floor(h.gold || 0)}</td>` +
+      `<td style="font-size:13px;">${icons || "—"}</td></tr>`;
+  }
+  body.innerHTML = `<table class="sb-table"><thead><tr><th>Hero</th><th>K/D</th><th>Gold</th><th>Items</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById("scoreModal").classList.remove("hidden");
+}
+
 document.getElementById("openShopBtn").onclick = () => {
   if (!state || state.over) return;
   renderShop();
@@ -1428,22 +1788,39 @@ function getTargets(team, x, y, maxDist) {
 
 function damageTarget(attacker, targetType, obj, amount) {
   if (!obj) return;
-  const dmg = Math.round(amount + (attacker && attacker.redBuff > 0 ? 22 : 0));
+  let baseDmg = amount + (attacker && attacker.redBuff > 0 ? 22 : 0);
+  let isCrit = false;
+  if (attacker && attacker.items && attacker.items.length) {
+    const ist = getHeroItemStats(attacker);
+    if (ist.execute && obj.maxHp && obj.hp / obj.maxHp < 0.5) baseDmg *= 1.35;
+    if (ist.crit > 0 && Math.random() < ist.crit) { baseDmg *= 1.75; isCrit = true; }
+    if (ist.slow && targetType === "hero") { obj.slowTimer = 1.6; }
+  }
+  const dmg = Math.round(baseDmg);
   obj.hp -= dmg;
   obj._hitFlash = 0.16;
+  if (attacker && attacker.isPlayer) mlbbSfx('hit');
   if (attacker && attacker.cfg) {
     attacker._atkAnim = Math.max(attacker._atkAnim || 0, 0.28);
     attacker._faceAngle = Math.atan2(obj.y - attacker.y, obj.x - attacker.x);
   }
   if (obj.hp <= 0 && targetType === 'hero' && typeof addArena3DShake === 'function') addArena3DShake(0.55);
-  addPop(obj.x, obj.y - 26, `-${dmg}`, attacker && attacker.isPlayer ? "#ffe170" : "#ff8599");
+  addPop(obj.x, obj.y - 26, isCrit ? `CRIT! -${dmg}` : `-${dmg}`, isCrit ? "#ffdc4a" : (attacker && attacker.isPlayer ? "#ffe170" : "#ff8599"));
+  if (attacker && attacker.alive && attacker.items && attacker.items.length) {
+    const ist2 = getHeroItemStats(attacker);
+    if (ist2.ls > 0) {
+      const heal = Math.round(dmg * ist2.ls);
+      if (heal > 0) { attacker.hp = Math.min(attacker.maxHp, attacker.hp + heal); if (attacker.isPlayer && heal >= 8) addPop(attacker.x, attacker.y - 36, `+${heal}`, "#4ef2a6"); }
+    }
+  }
 
   if (obj.hp <= 0) {
     if (targetType === "minion") {
       if (attacker && attacker.isPlayer) attacker.gold += 35;
+      if (attacker) grantXP(attacker, 28);
       addPop(obj.x, obj.y - 40, "+35g", "#f5c85b");
     } else if (targetType === "jungle") {
-      obj.alive = false; obj.respawn = 35;
+      obj.alive = false; if (attacker) grantXP(attacker, (obj.type === 'lord' || obj.type === 'turtle') ? 140 : 65); obj.respawn = 35;
       if (attacker) {
         if (obj.type === "blue") { attacker.blueBuff = 35; addPop(attacker.x, attacker.y - 46, "BLUE BUFF (CDR)!", "#5ad8ff"); }
         else if (obj.type === "red") { attacker.redBuff = 35; addPop(attacker.x, attacker.y - 46, "RED BUFF (BURN)!", "#ff6b57"); }
@@ -1470,6 +1847,7 @@ function damageTarget(attacker, targetType, obj, amount) {
         return;
       }
       obj.alive = false; obj.respawn = 7.5; obj.deaths++;
+      if (attacker && attacker.cfg && targetType === 'hero') registerHeroKill(attacker, obj);
       if (attacker) {
         attacker.kills++;
         attacker.gold += 200;
@@ -1503,6 +1881,7 @@ function playerAttack() {
   }
   const t = targets[0];
   p._atkAnim = 0.34;
+  mlbbSfx('slash');
   p._faceAngle = Math.atan2(t.obj.y - p.y, t.obj.x - p.x);
   if (p.range > 150) {
     state.projs.push({ x: p.x, y: p.y, team: "blue", attacker: p, target: t.obj, targetType: t.type, spd: 540, dmg: p.atk, col: p.cfg.color, r: 9 });
@@ -1612,10 +1991,14 @@ function castRegen() {
 function recallBase() {
   const p = state.player;
   if (!state || state.over || !p.alive) return;
-  p.x = 220; p.y = WORLD_H - 180;
-  p.hp = p.maxHp;
-  addRing(p.x, p.y, 85, "#7ee3ff");
-  addPop(p.x, p.y - 34, "RECALLED & HEALED", "#7ee3ff");
+  if (p.recallTimer > 0) return;
+  p.recallTimer = 2.0;
+  p.recallStartX = p.x;
+  p.recallStartY = p.y;
+  addRing(p.x, p.y, 92, "#42f5d4");
+  addPop(p.x, p.y - 38, "⏳ RECALLING...", "#7ee3ff");
+  playTone(520, 0.14, "sine", 0.08);
+  setTimeout(() => playTone(680, 0.18, "sine", 0.07), 110);
 }
 
 function finishGame(win) {
@@ -1819,6 +2202,74 @@ function update(dt) {
   document.getElementById("btnSpell").classList.toggle("on-cd", p.spellCd > 0);
   const rgCdEl = document.getElementById("rgCd"); if (rgCdEl) rgCdEl.textContent = p.regenCd > 0 ? Math.ceil(p.regenCd) : "";
   const rgBtn = document.getElementById("btnRegen"); if (rgBtn) rgBtn.classList.toggle("on-cd", p.regenCd > 0);
+
+  // v15 — MLBB Bush Stealth, Recall Channel, Fountain Heal & Multi-Kill Timers
+  for (const h of state.heroes) {
+    if (!h.alive) continue;
+    const wasInBush = h.inBush;
+    h.inBush = isInBush(h.x, h.y);
+    if (h.isPlayer && h.inBush && !wasInBush) addPop(h.x, h.y - 42, "🌿 STEALTH", "#5dffb5");
+    if (h.multiTimer > 0) { h.multiTimer -= dt; if (h.multiTimer <= 0) h.multiKill = 0; }
+
+    // Ally/Enemy Base Fountain Rapid Healing
+    if (h.team === "blue" && h.x < 340 && h.y > WORLD_H - 300) {
+      h.hp = Math.min(h.maxHp, h.hp + 260 * dt);
+    } else if (h.team === "red" && h.x > WORLD_W - 340 && h.y < 300) {
+      h.hp = Math.min(h.maxHp, h.hp + 260 * dt);
+    }
+
+    // Recall 2s Channel (cancels if moved > 24px or hurt by enemy hero)
+    if (h.recallTimer > 0) {
+      if (Math.hypot(h.x - h.recallStartX, h.y - h.recallStartY) > 26) {
+        h.recallTimer = 0;
+        if (h.isPlayer) addPop(h.x, h.y - 34, "RECALL CANCELLED", "#ff8599");
+      } else {
+        h.recallTimer -= dt;
+        if (h.recallTimer <= 0) {
+          h.x = h.team === "blue" ? 220 : WORLD_W - 220;
+          h.y = h.team === "blue" ? WORLD_H - 180 : 180;
+          h.hp = h.maxHp;
+          addRing(h.x, h.y, 92, "#7ee3ff");
+          if (h.isPlayer) addPop(h.x, h.y - 38, "RECALLED & HEALED", "#7ee3ff");
+        }
+      }
+    }
+
+    // Skill Ready Flash pulse for player
+    if (h.isPlayer && h._prevCds) {
+      for (let i = 0; i < 3; i++) {
+        if (h._prevCds[i] > 0 && h.cds[i] <= 0) {
+          const btn = document.getElementById("btnS" + (i + 1));
+          if (btn) { btn.classList.remove("just-ready"); void btn.offsetWidth; btn.classList.add("just-ready"); }
+        }
+        h._prevCds[i] = h.cds[i];
+      }
+    }
+  }
+  // Update HUD Level Chip
+  for (const h of state.heroes) { h.gold = (h.gold || 0) + 4.0 * dt; }
+  updateMiniBuildAndQuickBuy();
+  const lvEl = document.getElementById("hudLv");
+  if (lvEl && state.player) lvEl.textContent = "Lv " + state.player.lv;
+
+  // Check if any Enemy Turret is aggro-ing the Player Hero (Turret Laser + Vignette Warning)
+  state.turretAggro = null;
+  if (state.player && state.player.alive) {
+    for (const tr of state.turrets) {
+      if (tr.hp > 0 && tr.team === "red" && Math.hypot(tr.x - state.player.x, tr.y - state.player.y) < tr.range) {
+        state.turretAggro = tr;
+        break;
+      }
+    }
+  }
+  const tw = document.getElementById("turretWarn");
+  if (tw) tw.classList.toggle("active", !!state.turretAggro);
+  if (state.turretAggro) {
+    turretWarnTimer -= dt;
+    if (turretWarnTimer <= 0) { mlbbSfx("turretWarn"); turretWarnTimer = 0.85; }
+  }
+  if (pingRing) { pingRing.life -= dt; if (pingRing.life <= 0) pingRing = null; }
+
 }
 
 function draw() {
@@ -1854,7 +2305,7 @@ function draw() {
       ctx.font = "900 11px system-ui";
       ctx.textAlign = "center";
       ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
-      ctx.fillText(h.name, sp.x, sp.y - 6);
+      ctx.fillText("Lv" + (h.lv || 1) + " " + h.name + (h.inBush && h.isPlayer ? " 🌿" : ""), sp.x, sp.y - 6);
       ctx.shadowBlur = 0;
     }
     for (const pop of state.pops) {
@@ -1893,6 +2344,7 @@ function draw() {
       mmCtx.fillStyle = h.isPlayer ? "#f5c85b" : (h.team === "blue" ? "#38e8b0" : "#ff5d73");
       mmCtx.beginPath(); mmCtx.arc(h.x * sx, h.y * sy, h.isPlayer ? 3.8 : 2.5, 0, Math.PI * 2); mmCtx.fill();
     }
+    if (pingRing) { mmCtx.strokeStyle = pingRing.col; mmCtx.lineWidth = 2; mmCtx.beginPath(); mmCtx.arc(pingRing.x * sx, pingRing.y * sy, 6 + (2.2 - pingRing.life) * 8, 0, Math.PI * 2); mmCtx.stroke(); }
     return;
   }
   ctx.fillStyle = "#081713";
@@ -2390,6 +2842,41 @@ function initArena3D() {
     }
 
     // Dynamic entity mesh pools
+    
+    // v15 — 6 Lush 3D Ambush Bushes
+    const mBush = new THREE.MeshStandardMaterial({ color: 0x197a52, roughness: 0.8, transparent: true, opacity: 0.82 });
+    const mBushTop = new THREE.MeshStandardMaterial({ color: 0x2cb076, roughness: 0.72, transparent: true, opacity: 0.78 });
+    for (const b of BUSHES) {
+      const bg = new THREE.Group();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const cl = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 0), i % 2 === 0 ? mBush : mBushTop);
+        cl.position.set(Math.cos(a) * 1.1, 0.65, Math.sin(a) * 1.1);
+        bg.add(cl);
+      }
+      const center = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), mBushTop);
+      center.position.y = 0.8;
+      bg.add(center);
+      bg.position.set(wx3(b.x), 0, wz3(b.y));
+      scene.add(bg);
+    }
+
+    // v15 — 3D Target Lock Reticle Ring + Range Ring + Turret Aggro Laser
+    const lockRing = new THREE.Mesh(
+      new THREE.RingGeometry(1.25, 1.55, 24),
+      new THREE.MeshBasicMaterial({ color: 0xff3b5c, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+    );
+    lockRing.rotation.x = -Math.PI / 2;
+    lockRing.position.y = 0.1;
+    lockRing.visible = false;
+    scene.add(lockRing);
+
+    const laserGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const laserMat = new THREE.LineBasicMaterial({ color: 0xff3050, linewidth: 3 });
+    const turretLaser = new THREE.Line(laserGeo, laserMat);
+    turretLaser.visible = false;
+    scene.add(turretLaser);
+
     const entityGroup = new THREE.Group();
     scene.add(entityGroup);
     const heroMeshes = new Map();
@@ -2521,6 +3008,17 @@ function initArena3D() {
         let entry = heroMeshes.get(h);
         if (!entry) {
           const rig = buildHero3D(h.id);
+          if (h.isPlayer && typeof getEquippedSkin === 'function') {
+            const sk = getEquippedSkin();
+            if (sk && sk.armor !== null) {
+              rig.root.traverse(o => {
+                if (o.isMesh && o.material && o.material.color) {
+                  if (o.material.emissiveIntensity && o.material.emissiveIntensity > 0.3) { o.material.color.setHex(sk.glow); o.material.emissive.setHex(sk.glow); }
+                  else if (o.material.metalness > 0.3) { o.material.color.setHex(sk.armor); }
+                }
+              });
+            }
+          }
           const wrap = new THREE.Group();
           rig.root.scale.setScalar(rig.root.scale.x * 1.38);
           wrap.add(rig.root);
@@ -2674,6 +3172,36 @@ function initArena3D() {
         fm.material.opacity = Math.max(0, 1 - k);
       }
 
+      
+      // v15 — Update 3D Target Lock Reticle Ring
+      const locked = getLockedTargetForPlayer();
+      if (locked && locked.obj && locked.obj.x !== undefined) {
+        lockRing.visible = true;
+        lockRing.position.set(wx3(locked.obj.x), 0.12, wz3(locked.obj.y));
+        const pulse = 1.0 + Math.sin(timeSec * 8.5) * 0.14;
+        lockRing.scale.setScalar(pulse);
+      } else {
+        lockRing.visible = false;
+      }
+
+      // v15 — Update 3D Turret Aggro Laser Beam onto Player
+      if (state.turretAggro && state.player && state.player.alive) {
+        turretLaser.visible = true;
+        const posArr = turretLaser.geometry.attributes.position.array;
+        posArr[0] = wx3(state.turretAggro.x); posArr[1] = 4.65; posArr[2] = wz3(state.turretAggro.y);
+        posArr[3] = wx3(state.player.x);      posArr[4] = 1.65; posArr[5] = wz3(state.player.y);
+        turretLaser.geometry.attributes.position.needsUpdate = true;
+      } else {
+        turretLaser.visible = false;
+      }
+
+      // v15 — Subtle Stealth / Bush scale indicator for Heroes
+      for (const h of state.heroes) {
+        const entry = heroMeshes.get(h);
+        if (!entry || !h.alive) continue;
+        entry.rig.root.scale.setScalar((h.inBush && h.isPlayer ? 0.92 : 1.0) * (HERO_3D_STYLE[h.id] ? HERO_3D_STYLE[h.id].scale : 1) * 1.38);
+      }
+
       renderer.render(scene, camera);
     }
 
@@ -2683,6 +3211,251 @@ function initArena3D() {
     arena3D = { ok: false };
     arena3DEnabled = false;
   }
+}
+
+
+// ============================================================================
+// v15 — MLBB Core Gameplay & Game-Feel Features
+// ============================================================================
+const BUSHES = [
+  { x: 760,  y: 440, r: 64 },
+  { x: 1520, y: 900, r: 64 },
+  { x: 1000, y: 690, r: 58 },
+  { x: 1280, y: 650, r: 58 },
+  { x: 560,  y: 940, r: 60 },
+  { x: 1720, y: 400, r: 60 },
+];
+let turretWarnTimer = 0;
+let pingRing = null;
+let mlbbFirstBlood = false;
+
+function mlbbSfx(kind) {
+  try {
+    if (kind === "hit") { playTone(125, 0.07, "triangle", 0.10); playTone(75, 0.09, "sine", 0.08); }
+    else if (kind === "slash") { playTone(460, 0.06, "sawtooth", 0.04); playTone(210, 0.08, "triangle", 0.06); }
+    else if (kind === "levelup") {
+      playTone(523, 0.11, "triangle", 0.09);
+      setTimeout(() => playTone(659, 0.12, "triangle", 0.09), 90);
+      setTimeout(() => playTone(784, 0.22, "sine", 0.10), 190);
+    }
+    else if (kind === "kill") {
+      playTone(392, 0.12, "sawtooth", 0.07);
+      setTimeout(() => playTone(523, 0.16, "triangle", 0.09), 95);
+      setTimeout(() => playTone(784, 0.28, "sine", 0.11), 210);
+    }
+    else if (kind === "turretWarn") { playTone(880, 0.08, "square", 0.045); }
+    else if (kind === "ping") {
+      playTone(760, 0.09, "sine", 0.09);
+      setTimeout(() => playTone(1020, 0.14, "sine", 0.08), 80);
+    }
+  } catch (e) {}
+}
+
+function sendQuickPing(label, col) {
+  if (!state || state.over) return;
+  const p = state.player;
+  showBanner("📢 " + label, col);
+  pingRing = { x: p.x, y: p.y, col, life: 2.2 };
+  addRing(p.x, p.y, 130, col);
+  mlbbSfx("ping");
+}
+
+function grantXP(h, amount) {
+  if (!h || !h.alive || h.lv >= 15) return;
+  h.xp += amount;
+  while (h.xp >= h.xpMax && h.lv < 15) {
+    h.xp -= h.xpMax;
+    h.lv += 1;
+    h.xpMax = Math.round(h.xpMax * 1.25);
+    h.maxHp += 130;
+    h.hp = Math.min(h.maxHp, h.hp + 180);
+    h.atk += 12;
+    addRing(h.x, h.y, 96, "#f5c85b");
+    addPop(h.x, h.y - 44, "LEVEL UP! Lv " + h.lv, "#ffe79e");
+    if (h.isPlayer) mlbbSfx("levelup");
+  }
+}
+
+function registerHeroKill(attacker, victim) {
+  if (!attacker || !attacker.cfg) return;
+  attacker.killStreak = (attacker.killStreak || 0) + 1;
+  attacker.multiKill = (attacker.multiTimer > 0) ? (attacker.multiKill || 0) + 1 : 1;
+  attacker.multiTimer = 10.0;
+  grantXP(attacker, 120);
+  if (victim && victim.killStreak >= 3) {
+    showBanner("SHUT DOWN! • " + attacker.name, "#ffe170");
+    victim.killStreak = 0;
+  } else if (!mlbbFirstBlood) {
+    mlbbFirstBlood = true;
+    showBanner("🩸 FIRST BLOOD! • " + attacker.name, "#ff6b81");
+  } else if (attacker.multiKill >= 5) {
+    showBanner("🔥 SAVAGE!! • " + attacker.name, "#f5c85b");
+  } else if (attacker.multiKill === 4) {
+    showBanner("⚡ MANIAC! • " + attacker.name, "#ff9f43");
+  } else if (attacker.multiKill === 3) {
+    showBanner("⚔️ TRIPLE KILL! • " + attacker.name, "#38e8b0");
+  } else if (attacker.multiKill === 2) {
+    showBanner("DOUBLE KILL! • " + attacker.name, "#3fd8ff");
+  } else if (attacker.killStreak >= 6) {
+    showBanner("GODLIKE! • " + attacker.name, "#f5c85b");
+  } else if (attacker.killStreak >= 4) {
+    showBanner("UNSTOPPABLE! • " + attacker.name, "#ff9f43");
+  } else if (attacker.killStreak === 3) {
+    showBanner("KILLING SPREE! • " + attacker.name, "#38e8b0");
+  }
+  mlbbSfx("kill");
+  if (victim) victim.killStreak = 0;
+}
+
+function isInBush(x, y) {
+  for (const b of BUSHES) {
+    if (Math.hypot(x - b.x, y - b.y) <= b.r) return true;
+  }
+  return false;
+}
+
+function getLockedTargetForPlayer() {
+  const p = state && state.player;
+  if (!p || !p.alive) return null;
+  const targets = getTargets("blue", p.x, p.y, p.range + 150);
+  return targets.length ? targets[0] : null;
+}
+
+
+// ============================================================================
+// v17 — ID-Bound Diamond Top-Up Code Verification + 3D Hero Skins
+// ============================================================================
+const RNDEX_TOPUP_SALT = "RNDEX_LOE_2027_JADE";
+const REDEEM_KEY = "loe_redeemed_codes_v1";
+const SKIN_KEY = "loe_skins_v1";
+
+const SKIN_LIST = [
+  { id: "jade_default", name: "Original Jade",   cost: 0,   armor: null,     glow: null,     swatch: "linear-gradient(135deg,#38e8b0,#145a46)" },
+  { id: "crimson_emp",  name: "Crimson Emperor", cost: 150, armor: 0xa81d34, glow: 0xff5e72, swatch: "linear-gradient(135deg,#ff5e72,#6b0f1e)" },
+  { id: "celestial_ice",name: "Celestial Frost", cost: 250, armor: 0x3b8ec4, glow: 0x8ef2ff, swatch: "linear-gradient(135deg,#8ef2ff,#1c5a8a)" },
+  { id: "golden_dragon",name: "Golden Dragon",   cost: 400, armor: 0xd9a124, glow: 0xffe97d, swatch: "linear-gradient(135deg,#ffe97d,#8a5a05)" },
+  { id: "void_sov",     name: "Void Sovereign",  cost: 600, armor: 0x5c2b9e, glow: 0xcf82ff, swatch: "linear-gradient(135deg,#cf82ff,#2c0f54)" },
+];
+
+function loadSkinState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SKIN_KEY) || "null");
+    if (s && Array.isArray(s.owned)) return s;
+  } catch (e) {}
+  return { owned: ["jade_default"], equipped: "jade_default" };
+}
+function saveSkinState(s) { localStorage.setItem(SKIN_KEY, JSON.stringify(s)); }
+function getEquippedSkin() {
+  const s = loadSkinState();
+  return SKIN_LIST.find(x => x.id === s.equipped) || SKIN_LIST[0];
+}
+
+function openSkinModal() {
+  const s = loadSkinState();
+  const dia = (account && account.diamond) || 0;
+  document.getElementById("skinDiamonds").textContent = dia;
+  const g = document.getElementById("skinGrid");
+  g.innerHTML = "";
+  SKIN_LIST.forEach(sk => {
+    const owned = s.owned.includes(sk.id);
+    const eq = s.equipped === sk.id;
+    const d = document.createElement("div");
+    d.className = "skin-card" + (eq ? " equipped" : "");
+    d.innerHTML =
+      `<div class="skin-swatch" style="background:${sk.swatch};"></div>` +
+      `<b style="font-size:11.5px;color:#ffe79e;">${sk.name}</b>` +
+      `<div style="font-size:10.5px;margin-top:4px;color:${eq ? '#38e8b0' : (owned ? '#9ec4b8' : '#3fd8ff')};font-weight:900;">` +
+      `${eq ? "EQUIPPED ✓" : (owned ? "TAP TO EQUIP" : "💎 " + sk.cost)}</div>`;
+    d.onclick = () => {
+      const cur = loadSkinState();
+      if (cur.owned.includes(sk.id)) {
+        cur.equipped = sk.id;
+        saveSkinState(cur);
+        openSkinModal();
+        return;
+      }
+      if (!account || (account.diamond || 0) < sk.cost) {
+        openLobbyMsg("💎 Jade Diamond မလုံလောက်သေးပါ — Top-Up / Redeem မှာ ထည့်နိုင်ပါတယ်!");
+        return;
+      }
+      account.diamond -= sk.cost;
+      cur.owned.push(sk.id);
+      cur.equipped = sk.id;
+      saveAccount();
+      saveSkinState(cur);
+      syncLobbyAccountUI();
+      if (typeof sfx !== "undefined" && sfx.win) sfx.win();
+      openSkinModal();
+    };
+    g.appendChild(d);
+  });
+  document.getElementById("skinModal").classList.remove("hidden");
+}
+
+function rndexHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+}
+
+function openRedeemModal() {
+  const myId = (account && account.playerId) || "LOE-000000";
+  document.getElementById("redeemMyId").textContent = myId;
+  document.getElementById("redeemMsg").textContent = "";
+  document.getElementById("redeemCodeInput").value = "";
+  document.getElementById("redeemModal").classList.remove("hidden");
+}
+
+function redeemTopUpCode() {
+  const msgEl = document.getElementById("redeemMsg");
+  const raw = document.getElementById("redeemCodeInput").value.toUpperCase().trim();
+  const myId = ((account && account.playerId) || "").toUpperCase().trim();
+
+  // Format: LOE-{D|L}{amount}-{LOE-XXXXXX}-{NONCE}-{SIG}
+  const m = raw.match(/^LOE-([DL])(\d+)-(LOE-[A-Z0-9]+)-([A-Z0-9]+)-([A-Z0-9]{6})$/);
+  if (!m) {
+    msgEl.style.color = "#ff8599";
+    msgEl.textContent = "❌ Code ပုံစံ မမှန်ပါ!";
+    return;
+  }
+  const [, type, amtStr, targetId, nonce, sig] = m;
+  const payload = `${type}${amtStr}-${targetId}-${nonce}`;
+  const expected = rndexHash(payload + "|" + RNDEX_TOPUP_SALT);
+  if (sig !== expected) {
+    msgEl.style.color = "#ff8599";
+    msgEl.textContent = "❌ Code အတု / မမှန်ကန်ပါ!";
+    return;
+  }
+  if (myId && targetId !== myId) {
+    msgEl.style.color = "#ff8599";
+    msgEl.textContent = `❌ ဒီ Code က ${targetId} ID အတွက်သာ ဖြစ်ပါတယ်!`;
+    return;
+  }
+  let used = [];
+  try { used = JSON.parse(localStorage.getItem(REDEEM_KEY) || "[]"); } catch (e) {}
+  if (used.includes(raw)) {
+    msgEl.style.color = "#ff8599";
+    msgEl.textContent = "❌ ဒီ Code ကို သုံးပြီးသားဖြစ်နေပါတယ်!";
+    return;
+  }
+
+  const amount = parseInt(amtStr, 10);
+  if (account) {
+    if (type === "D") account.diamond = (account.diamond || 0) + amount;
+    else account.leaf = (account.leaf || 0) + amount;
+    saveAccount();
+    syncLobbyAccountUI();
+  }
+  used.push(raw);
+  localStorage.setItem(REDEEM_KEY, JSON.stringify(used));
+  msgEl.style.color = "#38e8b0";
+  msgEl.textContent = type === "D"
+    ? `✅ အောင်မြင်ပါတယ်! +${amount.toLocaleString()} 💎 Jade Diamonds ဝင်သွားပါပြီ!`
+    : `✅ အောင်မြင်ပါတယ်! +${amount.toLocaleString()} 🍃 Jade Leaves ဝင်သွားပါပြီ!`;
+  if (typeof sfx !== "undefined" && sfx.win) sfx.win();
 }
 
 function loop(now) {
